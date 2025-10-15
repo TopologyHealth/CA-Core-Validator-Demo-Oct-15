@@ -1,0 +1,253 @@
+###### v1.0
+# CA-Core+ Validation Tool
+# Requirements:
+#   - TH_INFOWAY_TS_API_KEY secret must be set in the repository's settings.
+#   - The CA-Core+ Validation Tool source code must be present under `.github/workflows/ca-core-validation-tool`.
+
+name: CA-Core+ Validation Tool
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  # This job triggers the validation tool to run on the input directory.
+  # It uploads artifacts including the validation log and results, which will include any validation failures.
+  perform-validation:
+    name: Perform Validation
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+      statuses: write
+    outputs:
+      failed: ${{ steps.run-validator.outcome == 'failure' }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run FHIR validation
+        id: run-validator
+        env:
+          DOCKER_BUILDKIT: 1
+          BUILDKIT_PROGRESS: plain # Reduces noise in CI logs
+          TH_INFOWAY_TS_API_KEY: ${{ secrets.TH_INFOWAY_TS_API_KEY }}
+        run: |
+          python3 ./.github/workflows/ca-core-validation-tool/validate-fhir.py
+
+      - name: Ensure artifacts dir exists
+        run: mkdir -p ./.github/workflows/ca-core-validation-tool/validation-artifacts/
+
+      - name: Upload artifacts for validation failure
+        if: always() && steps.run-validator.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-artifacts
+          path: ./.github/workflows/ca-core-validation-tool/validation-artifacts/
+          if-no-files-found: ignore
+
+      - name: Upload annotation file describing validation failures
+        if: always() && steps.run-validator.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: annotations-for-github
+          path: ./.github/workflows/ca-core-validation-tool/annotations-for-github.json
+          if-no-files-found: ignore
+      
+      - name: Upload validation summary
+        if: always() && steps.run-validator.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-summary
+          path: ./.github/workflows/ca-core-validation-tool/validation-summary-for-github.md
+          if-no-files-found: ignore
+
+  # This job creates a Github issue per file that failed validation.
+  create-issue:
+    name: Create Issue
+    needs: perform-validation
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    concurrency:
+      group: create-issue-${{ github.ref }}
+      cancel-in-progress: true
+    if: |
+      always() &&
+      needs.perform-validation.outputs.failed == 'true' &&
+      github.event_name == 'push' &&
+      github.ref_name == 'main'
+    steps:
+      - name: Download annotations artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: annotations-for-github
+          path: annotations
+
+      - name: Create an issue for each annotation
+        uses: actions/github-script@v6
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          retries: 3
+          script: |
+            const fs = require('fs');
+            const annotations = JSON.parse(fs.readFileSync('annotations/annotations-for-github.json', 'utf8'));
+
+            // Group annotations by file path
+            const grouped = new Map();
+            for (const ann of annotations) {
+              if (!grouped.has(ann.path)) grouped.set(ann.path, []);
+              grouped.get(ann.path).push(ann);
+            }
+
+            const failures = [];
+
+            for (const [path, anns] of grouped.entries()) {
+              const fileName = path.split('/').pop();
+              const title = `Validation Failed on ${fileName}`;
+
+              // De-duplicate similar entries (helps when the same message repeats)
+              const unique = new Map();
+              for (const a of anns) {
+                const key = `${a.annotation_level}|${a.message}|${a.start_line}|${a.end_line}|${a.markdown_table}`;
+                if (!unique.has(key)) unique.set(key, a);
+              }
+              const uniqueAnns = Array.from(unique.values());
+
+              // Compose a readable issue body with all problems for this file
+              const sections = uniqueAnns.map((a, i) => `#### Problem ${i + 1}\n${a.markdown_table}`);
+              const body = [
+                `The file at \`${path}\` failed validation with **${uniqueAnns.length}** problem(s).`,
+                '',
+                ...sections
+              ].join('\n');
+
+              try {
+                await github.rest.issues.create({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  title: title,
+                  body: body
+                });
+              } catch (err) {
+                core.warning(`Failed to create issue for ${path}: ${err.message}`);
+                failures.push(path);
+              }
+            }
+
+            if (failures.length > 0) {
+              throw new Error(`Failed to create issues for ${failures.length} file(s): ${failures.join(', ')}`);
+            } else {
+              core.info('All per-file issues created successfully.');
+            }
+
+  # This job annotates the pull request with the validation results.
+  # It uses Github's Checks API to post file-level annotations, which can be viewed directly in the pull request page.
+  annotate-pr:
+    name: Annotate Pull Request
+    needs: perform-validation
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+    if: >
+      always()
+      && needs.perform-validation.outputs.failed == 'true'
+      && github.event_name == 'pull_request'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Download annotations
+        uses: actions/download-artifact@v4
+        with:
+          name: annotations-for-github
+          path: annotations
+
+      - name: Post file-level annotations via Checks API
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const fs = require('fs');
+            const annotations = JSON.parse(fs.readFileSync('annotations/annotations-for-github.json', 'utf8'));
+            // Get the first 50 annotations, since Github only allows a maximum of 50
+            const annotationsForGithub = annotations.slice(0, 50);
+            await github.rest.checks.create({
+              owner:   context.repo.owner,
+              repo:    context.repo.repo,
+              name:    'Results',
+              head_sha: context.payload.pull_request.head.sha,
+              status:  'completed',
+              conclusion: 'failure',
+              output: {
+                title:   'Results of FHIR Validation',
+                summary: `${annotations.length} problems found`,
+                annotations: annotationsForGithub.map(ann => ({
+                  path: ann.path,
+                  start_line: ann.start_line,
+                  end_line: ann.end_line,
+                  annotation_level: ann.annotation_level,
+                  message: ann.message,
+                  title: ann.path,
+                  raw_details: ann.raw_details
+                }))
+              }
+            });
+
+  comment-pr-validation-summary:
+    name: Comment PR Summary
+    needs: perform-validation
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: read
+    if: >
+      always()
+      && needs.perform-validation.outputs.failed == 'true'
+      && github.event_name == 'pull_request'
+    steps:
+      - name: Try to download PR comment summary
+        uses: actions/download-artifact@v4
+        with:
+          name: validation-summary
+          path: pr-comment
+        continue-on-error: true
+
+      - name: Check for summary file
+        id: has-summary
+        run: |
+          if [ -f pr-comment/validation-summary-for-github.md ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Post PR comment
+        if: steps.has-summary.outputs.found == 'true'
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('pr-comment/validation-summary-for-github.md', 'utf8');
+            const pr = context.payload.pull_request;
+            if (!pr) {
+              core.setFailed('No pull_request payload available.');
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: pr.number,
+                body
+              });
+            }
