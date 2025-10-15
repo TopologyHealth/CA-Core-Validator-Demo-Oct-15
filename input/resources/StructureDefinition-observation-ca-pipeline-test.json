@@ -1,0 +1,78 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "observation-ca-pipeline-test",
+  "url": "http://fhir.infoway-inforoute.ca/ca-pipeline-test/StructureDefinition/observation-ca-pipeline-test",
+  "name": "ObservationCAPipelineTest",
+  "title": "Observation (ca-pipeline-test)",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Observation",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Observation.code",
+        "path": "Observation.code",
+        "binding": {
+          "strength": "required",
+          "valueSet": "http://example.org/ValueSet/fake-valueset"
+        }
+      },
+      {
+        "id": "Observation.dataAbsentReason",
+        "path": "Observation.dataAbsentReason",
+        "binding": {
+          "strength": "extensible",
+          "valueSet": "http://hl7.org/fhir/ValueSet/data-absent-reason"
+        }
+      },
+      {
+        "id": "Observation.interpretation",
+        "path": "Observation.interpretation",
+        "binding": {
+          "strength": "required",
+          "valueSet": "http://hl7.org/fhir/ValueSet/observation-interpretation"
+        }
+      },
+      {
+        "id": "Observation.note",
+        "path": "Observation.note",
+        "mustSupport": true
+      },
+      {
+        "id": "Observation.component",
+        "path": "Observation.component",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "type",
+              "path": "value"
+            }
+          ],
+          "description": "Slicing based on value[x] type.",
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Observation.component:observationText",
+        "path": "Observation.component",
+        "sliceName": "observationText",
+        "short": "Observation Text",
+        "min": 0,
+        "max": "*"
+      },
+      {
+        "id": "Observation.component:observationText.value[x]",
+        "path": "Observation.component.value[x]",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+    "resourceType": "Patient",
+    "id": "example-validation-good",
+    "meta": {
+        "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Patient"
+        ]
+    }
+}

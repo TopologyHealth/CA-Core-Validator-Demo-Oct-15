@@ -1,0 +1,31 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "PrescriptionMedicinalProductCAPipelineTest",
+  "id": "ccdd-prescriptionmedicinalproduct-20250315-test",
+  "title": "PrescriptionMedicinalProduct (CA Pipeline Test) DO NOT USE",
+  "version": "20250315",
+  "url": "https://fhir.infoway-inforoute.ca/ValueSet/prescriptionmedicinalproducttest",
+  "language": "en",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.2.20.3.406"
+    }
+  ],
+  "date": "2025-03-15",
+  "compose": {
+    "include": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/hc-CCDD",
+        "filter": [
+          {
+            "property": "ccddtype",
+            "op": "in",
+            "value": "MP,TM,NTP,DNTP,TESTVALUE"
+          }
+        ]
+      }
+    ]
+  }
+}

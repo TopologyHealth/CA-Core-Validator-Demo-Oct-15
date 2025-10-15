@@ -1,0 +1,93 @@
+{
+    "resourceType": "CodeSystem",
+    "status": "active",
+    "content": "complete",
+    "name": "TaskBusinessStatusSystem",
+    "id": "task-business-status",
+    "title": "Task Business Status",
+    "description": "Contains business-specific nuances of the business state. This resource is an informative code system; a normative subset containing the expanded values can be found on Canada Health Infoway's [Terminology Server](https://infocentral.infoway-inforoute.ca/en/tools/standards-tools/terminology-server).",
+    "url": "https://example.org/CodeSystem/task-business-status",
+    "concept": [
+        {
+            "code": "NW",
+            "display": "New"
+        },
+        {
+            "code": "PEN",
+            "display": "Pending"
+        },
+        {
+            "code": "ACC",
+            "display": "Accepted"
+        },
+        {
+            "code": "RFI",
+            "display": "Information Requested"
+        },
+        {
+            "code": "RI",
+            "display": "Ready for Intake"
+        },
+        {
+            "code": "INEL",
+            "display": "Ineligible for Service"
+        },
+        {
+            "code": "BOK",
+            "display": "Booked"
+        },
+        {
+            "code": "CM",
+            "display": "Completed"
+        },
+        {
+            "code": "CA",
+            "display": "Cancelled"
+        },
+        {
+            "code": "DUP",
+            "display": "Duplicate Request"
+        },
+        {
+            "code": "REV",
+            "display": "Revoked"
+        },
+        {
+            "code": "UPD",
+            "display": "Request Updated"
+        },
+        {
+            "code": "RFU",
+            "display": "Requested Information Updated"
+        }
+    ],
+    "experimental": false,
+    "publisher": "Canada Health Infoway",
+    "jurisdiction": [
+        {
+            "coding": [
+                {
+                    "code": "CA",
+                    "system": "urn:iso:std:iso:3166"
+                }
+            ]
+        }
+    ],
+    "contact": [
+        {
+            "telecom": [
+                {
+                    "system": "url",
+                    "value": "http://www.infoway-inforoute.ca"
+                },
+                {
+                    "system": "email",
+                    "value": "standards@infoway-inforoute.ca"
+                }
+            ]
+        }
+    ],
+    "copyright": "Copyright © 2025+ Canada Health Infoway. All rights reserved. [Terms of Use and License Agreements](https://ic.infoway-inforoute.ca/en/about/tou). [Privacy Policy](https://www.infoway-inforoute.ca/en/legal/privacy-policy).",
+    "date": "2025-03-31",
+    "count": 13
+}

@@ -1,0 +1,23 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "practitionerRole-ca-pipeline-test",
+  "url": "http://fhir.infoway-inforoute.ca/ca-pipeline-test/StructureDefinition/practitionerRole-ca-pipeline-test",
+  "name": "PractitionerRoleCAPipelineTest",
+  "title": "PractitionerRole (ca-pipeline-test)",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "PractitionerRole",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/PractitionerRole",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "PractitionerRole.telecom.value",
+        "path": "PractitionerRole.telecom.value",
+        "mustSupport": true
+      }
+    ]
+  }
+}

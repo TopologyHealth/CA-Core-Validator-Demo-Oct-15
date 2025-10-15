@@ -1,0 +1,24 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "nutritionorder-ca-pipeline-test",
+  "url": "http://fhir.infoway-inforoute.ca/ca-pipeline-test/StructureDefinition/nutritionorder-ca-pipeline-test",
+  "name": "NutritionOrderCAPipelineTest",
+  "title": "NutritionOrder (ca-pipeline-test)",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "NutritionOrder",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/NutritionOrder",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "NutritionOrder.foodPreferenceModifier",
+        "path": "NutritionOrder.foodPreferenceModifier",
+        "max": "1",
+        "mustSupport": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "allergyintolerance-ca-pipeline-test",
+  "url": "http://fhir.infoway-inforoute.ca/ca-pipeline-test/StructureDefinition/allergyintolerance-ca-pipeline-test",
+  "name": "AllergyIntoleranceCAPipelineTest",
+  "title": "AllergyIntolerance (ca-pipeline-test)",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "AllergyIntolerance",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/AllergyIntolerance",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "AllergyIntolerance.code",
+        "path": "AllergyIntolerance.code",
+        "binding": {
+          "strength": "preferred",
+          "valueSet": "http://example.org/ValueSet/fake-valueset"
+        }
+      },
+      {
+        "id": "AllergyIntolerance.onset[x]",
+        "path": "AllergyIntolerance.onset[x]",
+        "type": [
+          {
+            "code": "Age"
+          }
+        ]
+      },
+      {
+        "id": "AllergyIntolerance.reaction.manifestation",
+        "path": "AllergyIntolerance.reaction.manifestation",
+        "binding": {
+          "strength": "preferred",
+          "valueSet": "http://example.org/ValueSet/fake-valueset"
+        }
+      }
+    ]
+  }
+}

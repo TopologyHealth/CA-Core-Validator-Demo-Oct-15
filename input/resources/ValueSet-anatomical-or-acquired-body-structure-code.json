@@ -1,0 +1,23 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "NormalizationBreakCAPipelineTest",
+  "id": "anatomical-or-acquired-body-structure-code",
+  "title": "Anatomical Or Acquired Body Structure Code (CA Pipeline Test)",
+  "url": "https://fhir.infoway-inforoute.ca/ValueSet/anatomical-or-acquired-body-structure-code",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/20611000087101",
+        "filter": [
+          {
+            "property": "concept",
+            "op": "descendent-of",
+            "value": "442083009"
+          }
+        ]
+      }
+    ]
+  }
+}

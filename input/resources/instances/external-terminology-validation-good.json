@@ -1,0 +1,17 @@
+{
+    "resourceType": "Immunization",
+    "id": "external-terminology-validation-good",
+    "meta": {
+        "profile": [
+            "http://fhir.infoway-inforoute.ca/ca-pipeline-test/StructureDefinition/immunization-ca-pipeline-test"
+        ]
+    },
+    "vaccineCode": {
+        "coding": [
+            {
+                "system": "http://snomed.info/sct",
+                "code": "416098002"
+            }
+        ]
+    }
+}

@@ -1,0 +1,8 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "DataAbsentReasonCAPipelineTest",
+  "id": "data-absent-reason-ca-pipeline-test",
+  "title": "Data Absent Reason (CA Pipeline Test)",
+  "url": "http://hl7.org/fhir/ValueSet/data-absent-reason"
+}

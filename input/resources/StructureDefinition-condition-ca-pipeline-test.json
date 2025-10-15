@@ -1,0 +1,26 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "condition-ca-pipeline-test",
+  "url": "http://fhir.infoway-inforoute.ca/ca-pipeline-test/StructureDefinition/condition-ca-pipeline-test",
+  "name": "ConditionCAPipelineTest",
+  "title": "Condition (ca-pipeline-test)",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Condition",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Condition",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Condition.bodySite",
+        "path": "Condition.bodySite",
+        "binding": {
+          "strength": "preferred",
+          "valueSet": "https://fhir.infoway-inforoute.ca/ValueSet/anatomical-or-acquired-body-structure-code"
+        }
+      }
+    ]
+  }
+}

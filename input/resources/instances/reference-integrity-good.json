@@ -1,0 +1,22 @@
+{
+    "resourceType": "Observation",
+    "id": "reference-integrity-good",
+    "meta": {
+        "profile": [
+            "http://fhir.infoway-inforoute.ca/cacore/StructureDefinition/observation-ca-core"
+        ]
+    },
+    "status": "final",
+    "subject": {
+        "reference": "Patient/test"
+    },
+    "code": {
+        "coding": [
+            {
+                "system": "http://snomed.info/sct",
+                "code": "371531000",
+                "display": "Encounter report"
+            }
+        ]
+    }
+}

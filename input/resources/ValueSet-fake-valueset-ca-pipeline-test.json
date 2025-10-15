@@ -1,0 +1,22 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "FakeValuesetCAPipelineTest",
+  "id": "fake-valueset-ca-pipeline-test",
+  "title": "Fake Valueset (CA Pipeline Test)",
+  "url": "http://example.org/ValueSet/fake-valueset",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "filter": [
+          {
+            "property": "concept",
+            "op": "descendent-of",
+            "value": "160245001"
+          }
+        ]
+      }
+    ]
+  }
+}
