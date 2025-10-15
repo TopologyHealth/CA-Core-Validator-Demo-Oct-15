@@ -1,0 +1,22 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "relatedperson-ca-pipeline-test",
+  "url": "http://fhir.infoway-inforoute.ca/ca-pipeline-test/StructureDefinition/relatedperson-ca-pipeline-test",
+  "name": "RelatedPersonCAPipelineTest",
+  "title": "RelatedPerson (ca-pipeline-test)",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "RelatedPerson",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/RelatedPerson",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "RelatedPerson",
+        "path": "RelatedPerson"
+      }
+    ]
+  }
+}

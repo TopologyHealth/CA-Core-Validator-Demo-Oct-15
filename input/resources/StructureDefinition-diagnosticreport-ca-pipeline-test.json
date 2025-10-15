@@ -1,0 +1,23 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "diagnosticreport-ca-pipeline-test",
+  "url": "http://fhir.infoway-inforoute.ca/ca-pipeline-test/StructureDefinition/diagnosticreport-ca-pipeline-test",
+  "name": "DiagnosticReportCAPipelineTest",
+  "title": "DiagnosticReport (ca-pipeline-test)",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "DiagnosticReport",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/DiagnosticReport",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "DiagnosticReport.code",
+        "path": "DiagnosticReport.code",
+        "mustSupport": true
+      }
+    ]
+  }
+}

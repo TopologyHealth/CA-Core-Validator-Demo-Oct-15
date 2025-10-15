@@ -1,0 +1,9 @@
+{
+    "resourceType": "Patient",
+    "id": "example-validation-bad",
+    "meta": {
+        "profile": [
+            "http://fhir.infoway-inforoute.ca/cacore/StructureDefinition/patient-ca-core"
+        ]
+    }
+}

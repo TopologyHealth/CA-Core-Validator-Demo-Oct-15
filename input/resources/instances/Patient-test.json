@@ -1,0 +1,17 @@
+{
+    "resourceType": "Patient",
+    "id": "test",
+    "meta": {
+        "profile": [
+            "http://fhir.infoway-inforoute.ca/cacore/StructureDefinition/patient-ca-core"
+        ]
+    },
+    "name": [
+        {
+            "family": "Test",
+            "given": [
+                "Test"
+            ]
+        }
+    ]
+}

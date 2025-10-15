@@ -1,0 +1,22 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "InvalidValuesetCAPipelineTest",
+  "id": "invalid-valueset-ca-pipeline-test",
+  "title": "Invalid Valueset (CA Pipeline Test)",
+  "url": "https://example.org/ValueSet/invalid-valueset",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "filter": [
+          {
+            "property": "concept",
+            "op": "descendent-of",
+            "value": "999999"
+          }
+        ]
+      }
+    ]
+  }
+}

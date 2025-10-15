@@ -1,0 +1,29 @@
+{
+    "resourceType": "Condition",
+    "id": "terminology-binding-good",
+    "meta": {
+        "profile": [
+            "http://fhir.infoway-inforoute.ca/cacore/StructureDefinition/condition-ca-core"
+        ]
+    },
+    "clinicalStatus": {
+        "coding": [
+            {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+            }
+        ]
+    },
+    "code": {
+        "coding": [
+            {
+                "system": "http://snomed.info/sct",
+                "code": "416098002",
+                "display": "Drug allergy"
+            }
+        ]
+    },
+    "subject": {
+        "reference": "Patient/test"
+    }
+}
