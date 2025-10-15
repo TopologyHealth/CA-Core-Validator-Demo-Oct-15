@@ -1,0 +1,19 @@
+###### v1.0
+
+services:
+  hapi-fhir-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hapi_fhir_server
+    environment:
+      - TH_INFOWAY_TS_API_KEY=${TH_INFOWAY_TS_API_KEY}
+    ports:
+      - "8080:8080"
+    configs:
+      - source: hapi-fhir-server
+        target: /app/config/application.yaml
+
+configs:
+  hapi-fhir-server:
+    file: ./ca.core.validation.interceptor/hapi.application.yaml

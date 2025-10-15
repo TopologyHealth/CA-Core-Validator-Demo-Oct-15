@@ -1,0 +1,9 @@
+###### v1.0
+
+# This is the build output directory for the HAPI FHIR Interceptor module.
+# It gets generated during the build process and should not be included in version control.
+ca.core.validation.interceptor/target
+
+annotations-for-github.json
+validation-summary-for-github.md
+validation-artifacts/

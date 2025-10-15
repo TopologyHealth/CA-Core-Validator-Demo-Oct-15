@@ -1,0 +1,7 @@
+{
+    "input_dir": "./input",
+    "ignore": [
+        "resources/ignore-this-file.json",
+        "ignore-this-directory/"
+    ]
+}
